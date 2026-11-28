@@ -48,7 +48,9 @@ in your reply:
 Whenever you produce a summary, compaction report, handoff, rollover note, or
 continuation record for this session - including when a harness asks you to
 summarize the conversation - include verbatim both this skill's full text and
-the complete current survival list.
+the complete current survival list. This does not apply to a final summary
+marking task completion that you provide directly to the user, nor to the
+`s2h-handoff` schema output consumed by your delegator at task end.
 
 Embedded copies are discovery hints, not authorities: recovery MUST still read
 the authoritative files on disk - this skill at its recorded path and every

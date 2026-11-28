@@ -23,6 +23,11 @@ against the verbatim excerpt - and every claim is checked for drift per
 document review (for example test runs) are acceptable as `NOT_RUN` with an explicit
 "document review" note; missing documentation of a requirement is not, and is a finding.
 
+For each step file typed `primary-test`, also verify that its Interfaces section
+contains the "Pinned expected values" list and its Acceptance Criteria include
+the pin traceability and self-consistency criteria required by
+`s2h-test-first-plan-steps`; absence of any of these is a finding.
+
 ## Related skills
 - `s2h-compaction-recovery`: MUST invoke at session start and re-read after
   every compaction. On a rollover or compaction notice, state in your reply the
@@ -32,6 +37,8 @@ document review (for example test runs) are acceptable as `NOT_RUN` with an expl
   including verbatim contract identity across the chunk's step files.
 - `s2h-requirements-traceability`: MUST use to check each assigned requirement
   against its plan excerpt.
+- `s2h-test-first-plan-steps`: MUST use for primary-test step files, checking
+  the "Pinned expected values" list and both acceptance criteria.
 - `s2h-handoff`: MUST read before producing your final handoff.
 
 Save your complete handoff per `s2h-handoff`, then return only a summary naming

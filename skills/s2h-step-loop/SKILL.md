@@ -57,11 +57,22 @@ files, verify, or repair the step yourself.
      recorded for this step"; it is never completed. A read-only step completes on an
      empty commit set.
    - `INCOMPLETE`: persist `verification-failed` and increment the attempt
-     counter in the status file. While repair attempts remain - at most `L` after
-     the initial attempt, with counters fresh per loop instance - re-delegate
+     counter in the status file. While repair attempts remain - at most `L`
+     after the initial attempt, with counters fresh per loop instance - re-delegate
      the implementer per step 2 with its delegation line appended and continue
      from step 3. When the allowance is consumed, report BLOCKED naming "retries
      exhausted" with the findings preserved in the status file.
+   - If every finding in that verifier handoff is classified `test-defect`, do not
+     increment the implementation attempt counter; re-delegate per step 2 under a
+     dedicated test-repair allowance of at most `L` rounds, fresh per loop instance.
+     For such rounds, substitute this step's primary-tests step id (named in its
+     Dependencies) into the Step context line of both delegations: their declared
+     scope is the named call sites and fixtures aligned to the declared Interfaces;
+     assertion values stay pinned and out of scope. Set each such delegation line's
+     `selection_source` to `test-repair`, increment the step status file's
+     `test_repair_attempts` on every such round, and record each round in your
+     handoff's `details`. When that allowance is consumed, report BLOCKED naming
+     "test repairs exhausted" with the findings preserved in the status file.
    - `BLOCKED`: stop without consuming a retry; report BLOCKED with its
      recorded resume action.
 
@@ -90,7 +101,14 @@ never copy a self-report as adapter confirmation.
 ## Delegation prompt templates
 
 Every delegation MUST be the verbatim block below for that role, with only
-placeholder values substituted and nothing else added:
+placeholder values substituted and nothing else added. In test-repair rounds,
+append exactly this Constraint line to both blocks:
+
+```text
+- Test-repair round: modify only the named call sites and fixtures to align
+  with the declared Interfaces - no assertion values; failing tests
+  implicating production code are a valid outcome of this round type
+```
 
 **s2h-StepImplementer** (one delegation per attempt)
 

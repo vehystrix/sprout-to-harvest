@@ -19,6 +19,7 @@ Use this skill when the orchestrator creates `steps/<step-id>-status.json`.
   "phase": "implementation",
   "status": "running",
   "attempt": 1,
+  "test_repair_attempts": 0,
   "assigned_agent": "s2h-StepImplementer",
   "repository": {
     "branch": "implementation/run-001",
@@ -79,7 +80,9 @@ and any escalation metadata: `triggered`, `prior_model`, `new_model`, and `polic
 ## Rules
 
 Write this file atomically before and after each delegated call.
-Preserve attempt counts and evidence across retries.
+Preserve attempt counts and evidence across retries. Test-repair rounds
+increment `test_repair_attempts`, never `attempt`; preserve both counts the way
+you preserve the implementation count.
 `changed_files` contains repository-relative paths.
 `validation` contains exact commands, results, and evidence. A
 `blocked` status must provide `resume_from`. The step

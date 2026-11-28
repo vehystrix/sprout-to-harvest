@@ -31,9 +31,11 @@ and blocked semantics:
    `s2h-StepVerifier` per the skill; on a repair round pass the new implementer
    handoff path.
 4. Counters - increment the attempt counter in the step status file on every
-   `verification-failed`; stop as BLOCKED naming "retries exhausted" when cap L
-   is consumed. Never consume a repair attempt on BLOCKED; never auto-redelegate
-   a blocked task.
+   `verification-failed`; test-repair rounds instead increment
+   `test_repair_attempts` under their own allowance, delegated with this step's
+   primary-tests context; stop as BLOCKED naming "retries exhausted" when cap L is
+   consumed. Never consume a repair attempt on BLOCKED; never auto-redelegate a
+   blocked task.
 
 ## Related skills
 

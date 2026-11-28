@@ -25,7 +25,8 @@ unavailable, return `BLOCKED`.
 - `s2h-requirements-traceability`: MUST use for requirement-by-requirement verification.
 - `s2h-test-first-plan-steps`: MUST use to distinguish intended
   failing test steps from implementation steps.
-- `s2h-transient-reference-prohibition`: MUST use to scan a step's changed files for transient references.
+- `s2h-transient-reference-prohibition`: MUST use to scan a step's changed files for transient
+  references.
 - `s2h-handoff`: MUST read before producing your final handoff.
 
 For test steps, confirm the tests express the requirements and fail for the
@@ -34,8 +35,30 @@ acceptance criteria are met, the recorded commit contains the expected changes,
 and scope is controlled. Cross-reference the plan requirements included in
 the step context.
 
-For a primary-test step, `DONE` requires a fresh failing command whose
-failure is the expected unimplemented behavior. For an implementation step,
+For a primary-test step, red-state execution proves only collection and import
+health: no fixture is built and no assertion executes. `DONE` therefore also
+requires source inspection of the written tests against its context file's
+Pinned expected values - every bullet traced to a cited assertion line with
+literal equality of each pinned constant, dict shape, named error, and count -
+plus a self-consistency check that no two tests assert contradictory outcomes
+on inputs of the same shape. Collect-only or import-failure evidence alone
+never establishes `DONE`.
+
+Classify every finding in your handoff as an `implementation-defect` (a
+production artifact violates its contract), a `test-defect`, or an
+`upstream-defect`. In implementation loops, a `test-defect` is a test call
+site or fixture deviating from the context's declared Interfaces - signature,
+arity, type, or name - observable only at runtime with the implementation
+attached. For failing tests in such loops: when production deviates from its
+pinned values, the finding is an `implementation-defect`; when the assertion
+contradicts its own context pins and production matches them, it is an
+`upstream-defect`, naming the primary-tests step and reporting `BLOCKED`. In a
+primary-test loop, a `test-defect` is a test contradicting its own context
+pins or requirements. Record every finding under `details.findings`. When one
+symptom implicates both artifacts and you cannot attribute it cleanly, classify
+it as an `implementation-defect`.
+
+For an implementation step,
 `DONE` requires fresh passing validation, requirement evidence, and a
 matching commit or an explicit `N/A` Git explanation. Use `INCOMPLETE` for
 repairable missing work and `BLOCKED` for environmental, context, or handoff

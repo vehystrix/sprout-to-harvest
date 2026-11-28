@@ -13,9 +13,9 @@ Read exactly one step context file and its prior checkpoint or verifier report.
 Input is exactly one step context, the run ledger location, the latest
 checkpoint, and at most one relevant verifier report. Work only within the
 step's declared scope and do not modify `.agent-work/` except for the assigned
-checkpoint or report. Do not start another step, rewrite primary tests, or
-perform unrelated cleanup. If the context is missing, contradictory, or names
-files outside the allowed scope, return `BLOCKED` before editing.
+checkpoint or report. Do not start another step, edit files outside your
+declared scope, or perform unrelated cleanup. If the context is missing, contradictory,
+or names files outside the allowed scope, return `BLOCKED` before editing.
 
 ## Related skills
 - `s2h-compaction-recovery`: MUST invoke at session start and re-read after
@@ -45,10 +45,12 @@ claim `PASS`.
 Persist a `BLOCKED` status with an exact resume action per `s2h-subagent-recovery`.
 Finish file-modifying work per `s2h-atomic-step-commit`.
 
-Save your complete handoff per `s2h-handoff`, then return only a summary naming
-`status` and the saved file path. A primary-test step reports `DONE` with the
-intentional failing validation recorded as evidence; an interrupted
-or blocked step uses `BLOCKED` naming its exact resume action.
+Save your complete handoff per `s2h-handoff`, then return only a summary
+naming `status` and the saved file path. A primary-test step reports `DONE`
+with the intentional failing validation recorded as evidence, and pin
+traceability under `details`: every pinned value mapped to the file and
+assertion line that asserts it, verbatim; an interrupted or blocked step uses
+`BLOCKED` naming its exact resume action.
 IMPORTANT: save the handoff report file to disk before sending your final message,
 and name that exact path in the summary; a final message without a saved path is not
 a completed delegation.

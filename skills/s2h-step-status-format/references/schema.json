@@ -12,6 +12,7 @@
     "phase",
     "status",
     "attempt",
+    "test_repair_attempts",
     "assigned_agent",
     "repository",
     "changed_files",
@@ -55,6 +56,10 @@
       ]
     },
     "attempt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "test_repair_attempts": {
       "type": "integer",
       "minimum": 0
     },
