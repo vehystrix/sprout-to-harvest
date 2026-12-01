@@ -2,7 +2,8 @@
 
 ## Layout
 
-- `agents/*.agent.md` - 15 role definitions; the orchestrator is a thin wrapper.
+- `agents/*.agent.md` - 15 role definitions; each delegated-role agent carries its
+  full protocol contract in its body; the orchestrator is a thin wrapper.
 - `skills/<name>/SKILL.md` - feature contract directories; every entry MUST
   contain a SKILL.md. Manifests reference `skills/` as a discovery directory,
   so removing an item auto-excludes it (no manifest edit needed).
@@ -25,6 +26,9 @@ Two-layer contract:
 - Capabilities/complexity live ONLY in the skill; catalog-driven
   recommendations exist ONLY in the agent. An agent NEVER redefines parallel
   content.
+- Delegated-role protocol contracts live in the agent file body, always present
+  in context on every invocation; `skills/` holds only shared format, script,
+  and reference contracts plus user-facing feature capabilities invoked by name.
 
 Skill and agent bodies carry ONLY agent-actionable content - protocol,
 guardrails, constraints. Design rationale and maintenance notes NEVER go

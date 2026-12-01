@@ -30,7 +30,8 @@ The workflow:
 
 ## Layout
 
-- `agents/`: canonical custom agent definitions.
+- `agents/`: canonical custom agent definitions; each delegated-role agent carries
+  its full protocol contract in its body.
 - `skills/`: canonical reusable workflow skills, hidden from automatic model discovery.
   Every SKILL.md sets `disable-model-invocation`; all set `true` - hidden from
   automatic model discovery - except `s2h-verification-before-completion`,
@@ -420,8 +421,10 @@ not start until its predecessor is verified.
 #### 5a. Implement the step: `s2h-StepImplementer`
 
 Before launching the agent, the orchestrator persists the step as `running` using
-`s2h-step-status-format`. `s2h-StepImplementer` reads the step context, its checkpoint, and
-any prior verifier report using `s2h-step-context-format` and `s2h-checkpoint-format`. It uses:
+`s2h-step-status-format`. `s2h-StepImplementer` reads the step context, the immutable plan,
+its verified requirements, checkpoint, and any prior verifier report,
+using
+`s2h-step-context-format` and `s2h-checkpoint-format`. It uses:
 
 - `s2h-implementation` for bounded repository changes.
 - `s2h-tdd` for behavioral work.
@@ -452,7 +455,8 @@ or permissions, it persists a `blocked` status and leaves the workspace intact.
 #### 5b. Verify the step: `s2h-StepVerifier`
 
 After the implementation agent returns, the orchestrator starts `s2h-StepVerifier` with the step
-context, implementation report, and repository state. The verifier is read-only and uses
+context, the immutable plan and its verified requirements, the implementation
+report, and the repository state. The verifier is read-only and uses
 `s2h-verification-before-completion`, `s2h-requirements-traceability`,
 `s2h-test-first-plan-steps`, and `s2h-transient-reference-prohibition`.
 

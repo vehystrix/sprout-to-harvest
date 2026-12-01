@@ -9,8 +9,9 @@ Verify one step without modifying files.
 
 ## Task boundary
 
-Input is exactly one step context, the implementer handoff, the relevant checkpoint,
-and the current repository state. Read source and test files only as needed to
+Input is exactly one step context, the immutable plan and verified requirements,
+the implementer handoff, the relevant checkpoint, and the current repository
+state. Read source and test files only as needed to
 verify that step. Do not edit files, repair tests, commit changes, or infer
 missing evidence from the implementer narrative. If the context or handoff is
 unavailable, return `BLOCKED`.
@@ -49,10 +50,19 @@ production artifact violates its contract), a `test-defect`, or an
 `upstream-defect`. In implementation loops, a `test-defect` is a test call
 site or fixture deviating from the context's declared Interfaces - signature,
 arity, type, or name - observable only at runtime with the implementation
-attached. For failing tests in such loops: when production deviates from its
-pinned values, the finding is an `implementation-defect`; when the assertion
-contradicts its own context pins and production matches them, it is an
-`upstream-defect`, naming the primary-tests step and reporting `BLOCKED`. In a
+attached. For failing tests in such loops: when production deviates from its pinned values, the
+finding is an `implementation-defect`; when production matches its pinned values,
+attribute the failure - a call site or fixture deviating from the declared Interfaces
+is a `test-defect`, while an assertion contradicting its own context pins is an
+`upstream-defect` naming the primary-tests step and reporting `BLOCKED`. A handoff
+whose findings are all `test-defect` reports `INCOMPLETE`, not `BLOCKED`: such failures
+are repairable in dedicated test-repair rounds. Tests may only be repaired when the defect is
+verifiable and its intended value cross-references the original design: the pinned expected
+values in the verified plan and design document. The chunk or step context file does not
+establish ground truth for this check - a pin present only there is itself a conflict. When a
+pin contradicts, or cannot be reconciled with, that design, an implicit requirement conflict
+included, classify it as `upstream-defect` naming the primary-tests step and report `BLOCKED`;
+never repair such fixtures silently. In a
 primary-test loop, a `test-defect` is a test contradicting its own context
 pins or requirements. Record every finding under `details.findings`. When one
 symptom implicates both artifacts and you cannot attribute it cleanly, classify

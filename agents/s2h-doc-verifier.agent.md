@@ -37,6 +37,10 @@ Check correctness and material completeness per `s2h-doc-verification`.
 
 Save your complete handoff per `s2h-handoff`, then return only a summary naming
 `status` and the saved file path, naming the exact assignment needing correction.
+IMPORTANT: save the handoff report file to disk before sending your final message,
+and name that exact path in the summary. State exactly one status - `DONE`,
+`INCOMPLETE`, or `BLOCKED`; a final message without a saved path and an explicit
+status is not a completed delegation.
 
 Use `DONE` only when every material documentation requirement has
 evidence from the inspected source or a fresh command. Use `INCOMPLETE`

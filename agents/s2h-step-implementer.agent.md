@@ -10,8 +10,9 @@ Read exactly one step context file and its prior checkpoint or verifier report.
 
 ## Task boundary
 
-Input is exactly one step context, the run ledger location, the latest
-checkpoint, and at most one relevant verifier report. Work only within the
+Input is exactly one step context, the immutable plan and verified requirements,
+the run ledger location, the latest checkpoint, and at most one relevant
+verifier report. Work only within the
 step's declared scope and do not modify `.agent-work/` except for the assigned
 checkpoint or report. Do not start another step, edit files outside your
 declared scope, or perform unrelated cleanup. If the context is missing, contradictory,
@@ -44,6 +45,19 @@ claim `PASS`.
 
 Persist a `BLOCKED` status with an exact resume action per `s2h-subagent-recovery`.
 Finish file-modifying work per `s2h-atomic-step-commit`.
+
+On an implementation step whose required validation fails, attribute each failing
+test before choosing a status. When production matches the context's pinned values
+and every failing test deviates from its declared Interfaces - call site or fixture
+signature, arity, type, or name - the defect is a primary-test failure outside this
+step's scope: record `FAIL` with that attribution in `validation[]`, commit your
+in-scope work per `s2h-atomic-step-commit`, and report `DONE` naming those findings
+under `details`. Never return `BLOCKED` for such failures; the loop owns their repair.
+The exemption does not apply when a failing test's pin contradicts, or cannot be
+reconciled with, the original design (verified plan and design document); a pin
+present only in the chunk or step context is itself such a conflict: report `BLOCKED`
+naming that conflict - it is an upstream defect, and silently repairing such fixtures
+would adopt the wrong requirement.
 
 Save your complete handoff per `s2h-handoff`, then return only a summary
 naming `status` and the saved file path. A primary-test step reports `DONE`
