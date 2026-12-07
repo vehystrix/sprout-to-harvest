@@ -31,6 +31,16 @@ mechanically before returning `DONE`: each step file passes `s2h-step-context-fo
 and each of your chunk's `requirements_assigned` IDs resolves into `requirements.json`;
 fix anything you find in place.
 
+Also check every pinned success vector before returning `DONE`: at the pinned
+interface, can it pass with HEAD plus this chunk's in-scope implementation, given
+the repository's closed constants and surviving green pins from prior phases? A pin
+that requires touching an excluded artifact, a closed constant, or a surviving
+pinned value is unsatisfiable; return `BLOCKED` naming it as an upstream defect.
+
+Each implementation step declares a file scope erring toward inclusion: when in
+doubt whether the clean implementation needs a file, list it. Exclusions are not
+subject to this leniency and stay as named in the Contract.
+
 ## Related skills
 - `s2h-compaction-recovery`: MUST invoke at session start and re-read after
   every compaction. On a rollover or compaction notice, state in your reply the

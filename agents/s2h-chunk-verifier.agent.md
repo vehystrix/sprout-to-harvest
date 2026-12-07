@@ -24,9 +24,17 @@ document review (for example test runs) are acceptable as `NOT_RUN` with an expl
 "document review" note; missing documentation of a requirement is not, and is a finding.
 
 For each step file typed `primary-test`, also verify that its Interfaces section
-contains the "Pinned expected values" list and its Acceptance Criteria include
-the pin traceability and self-consistency criteria required by
+contains the "Pinned expected values" list, that each entry names its acceptance
+level, and that its Acceptance Criteria include the pin traceability,
+self-consistency, and pin satisfiability criteria required by
 `s2h-test-first-plan-steps`; absence of any of these is a finding.
+
+Also check each pinned success vector against repository state for conflict with
+existing facts - a closed constant lacking the required value, a surviving pin
+asserting a contradictory outcome, an excluded artifact as the only path. A
+confirmed contradiction is a finding; absence of contradiction does not prove a
+vector passes. Do not draft or execute scratch tests, smoke runs, or temporary
+implementations of this chunk's behavior.
 
 ## Related skills
 - `s2h-compaction-recovery`: MUST invoke at session start and re-read after

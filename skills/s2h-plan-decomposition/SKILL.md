@@ -40,11 +40,16 @@ verify that every inventory requirement appears in exactly one chunk's
 
 Chunk the plan into independently implementable units of work:
 
-- A `behavioral` chunk carries exactly two steps - a `primary-test` step
-  immediately before its dependent `implementation` step, with the test named in
-  the implementation's `dependencies`.
-- A `non-behavioral` chunk (build wiring, configuration, scaffolding with no
-  behavior to verify) carries exactly one step of type `non-behavioral`.
+- A `behavioral` chunk modifies application source code only; its required
+  behavior is expressible as a failing test. It carries exactly two steps - a
+  `primary-test` step immediately before its dependent `implementation` step,
+  with the test named in the implementation's `dependencies`.
+- Every non-application-code change (build wiring, configuration, scaffolding)
+  and every documentation change belongs to a `non-behavioral` chunk; it carries
+  exactly one step of type `non-behavioral`. Only application code can be
+  tested, so no other kind of change may be classified `behavioral`; split any
+  cross-cutting requirement per `s2h-requirements-format` so each final ID fits
+  one chunk's kind.
 - Every step belongs to exactly one chunk; every inventory requirement is
   assigned to exactly one chunk.
 - Contracts never live in the index. They live verbatim only in each chunk's
@@ -105,6 +110,10 @@ assignment is persisted.
 The decomposer SHOULD consult `models[].selection_advice` as advice when forming
 `model_recommendations`; it does not override `required_capabilities`, `minimum_tier`,
 or a policy `default`.
+For non-behavioral chunks whose step is documentation editing, derive the
+`implementer` and `verifier` model recommendations from the policy's
+`doc-writer` and `doc-verifier` roles: their `required_capabilities`,
+`minimum_tier`, and defaults.
 
 ## Whole-plan pass
 
@@ -112,6 +121,7 @@ When every chunk has `doc_status: completed`, delegate to a `s2h-WholePlanVerifi
 with only file paths - the plan, `requirements.json`, and
 `chunk-index.json`. It re-checks coverage against the full plan text and
 boundary fidelity across chunks, reading each chunk's Contracts from its step files.
+It also verifies pinned expected values are mutually consistent across chunks.
 Route each finding to the actor that owns the artifact the defect lives in: a
 finding that requires changing `requirements_assigned` or chunk boundaries is a
 decomposition-gap; any other finding is a boundary-mismatch.

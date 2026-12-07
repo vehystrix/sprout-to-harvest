@@ -33,6 +33,13 @@ before use. Classify in this order:
    automatically retry a deviating handoff; resumption re-delegates that one
    delegation on a later invocation, and persisted checkpoints mean no completed
    work is redone.
+4. Substantive content mismatches in a structurally valid handoff - evidence that
+   does not match its declared deliverable, filename, or scope - are outside this
+   rule's blocked path; rules 1-3 cover structural and schema deviations only. A
+   delegator NEVER classifies substantive content itself: it records the observed
+   mismatch as a note in its own persistent run state and forwards the handoff to
+   the role designated to consume it. Where that chain has no such role, rule 2
+   applies - derive from ground truth before consuming.
 
 ## Related skills
 

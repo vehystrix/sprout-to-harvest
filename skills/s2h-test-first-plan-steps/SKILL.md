@@ -30,14 +30,20 @@ meaningful.
 
 For every primary-test step, the context file's Interfaces section MUST contain a
 "Pinned expected values" list: the literal constants, dict shapes, record
-shapes, named errors, and counts pinned by that step's requirements.
-Its Acceptance Criteria MUST operationalize that list with two criteria:
+shapes, named errors, and counts pinned by that step's requirements. Each entry
+names its acceptance level - identifier-level validation or full-build success; an
+unnamed level is a decomposition defect.
+Its Acceptance Criteria MUST operationalize that list with three criteria:
 - Pin traceability: every bullet in Pinned expected values traces to a cited
   assertion line (file and line number) of the written test file, with literal
   equality of each pinned constant, dict, named error, and count against its
   asserted counterpart.
 - Self-consistency: no two tests assert contradictory outcomes on inputs of
   the same shape.
+- Pin satisfiability: every pinned value can pass at its named acceptance level
+  with HEAD plus this step's in-scope implementation, without modifying any
+  excluded artifact, closed constant, or surviving pinned value; a pin that
+  cannot is an upstream defect.
 
 This list is the grading reference for both sides of a step pair: primary-test
 rounds fix test assertions against it, and implementation rounds grade

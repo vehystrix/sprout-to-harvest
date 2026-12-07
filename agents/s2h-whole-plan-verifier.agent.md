@@ -19,6 +19,10 @@ Input is the fixed delegation template plus file paths: the plan, the run's
   `s2h-step-context-format`; for every interface named in one chunk's contract
   interfaces-in, the producing chunk's contract names it with a matching
   signature and compatible value; exclusions on both sides agree.
+- **Pin consistency**: pinned expected values must be mutually consistent
+  across chunks; a pin that contradicts a surviving pinned value, a closed
+  constant named by any chunk, or a sibling chunk's pinned value is a finding
+  naming the contradictory pin and its plan reference.
 
 If the plan exceeds one context window, read it in windows against the
 inventory; do not sample.

@@ -18,6 +18,13 @@ checkpoint or report. Do not start another step, edit files outside your
 declared scope, or perform unrelated cleanup. If the context is missing, contradictory,
 or names files outside the allowed scope, return `BLOCKED` before editing.
 
+Prefer the clean, in-scope implementation of every pinned behavior: when multiple
+approaches exist, choose the one that does not dodge a constraint (no monkey-
+patching, duck-typing, or special-casing to keep an excluded file untouched). If
+no clean path exists inside your declared scope - satisfying the pin requires
+modifying files or constants outside it - return `BLOCKED` naming that conflict as
+an upstream defect with its exact resume action.
+
 ## Related skills
 - `s2h-compaction-recovery`: MUST invoke at session start and re-read after
   every compaction. On a rollover or compaction notice, state in your reply the

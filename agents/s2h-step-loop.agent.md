@@ -39,8 +39,9 @@ files, verify, or repair the step yourself.
    as `running`, then delegate `s2h-StepImplementer` with only file paths,
    using the verbatim block below.
 3. Validate the implementer handoff against `s2h-handoff` before consuming it,
-   classifying any deviation per `s2h-deviation-classification`. A missing or malformed
-   handoff is classified per that rule and does not consume a repair attempt.
+   classifying any deviation per `s2h-deviation-classification`. A missing or
+   malformed handoff is classified per that rule and does not consume a repair
+   attempt.
 4. Implementer branches:
    - `DONE`: proceed to verification.
    - `BLOCKED`: persist the blocker in the step status file and report BLOCKED
