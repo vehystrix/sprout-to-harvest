@@ -37,9 +37,10 @@ The workflow:
   automatic model discovery - except `s2h-verification-before-completion`,
   which sets `false` so a model may apply its guidance mid-task. Each loads when an agent
   instruction calls it by name and stays reachable through `skill://<name>`.
-  All set `user-invocable: false` except 8 user-facing entry points:
+  All set `user-invocable: false` except 9 user-facing entry points:
   - `s2h-design`
   - `s2h-orchestrator`
+  - `s2h-orchestrator-lite`
   - `s2h-model-config`
   - `s2h-plan-audit`
   - `s2h-plan-decomposition`
@@ -86,7 +87,7 @@ Use the project-local form when the workflow should apply to one repository only
 pi install -l git:github.com/vehystrix/sprout-to-harvest
 ```
 
-The installed package contributes the workflow skills and exposes the fifteen role files
+The installed package contributes the workflow skills and exposes the sixteen role files
 as prompt resources. The role files are not copied into a second Pi-specific directory.
 Because the bundled skills set `disable-model-invocation`, hosts that honor the flag omit
 them from automatic model skill discovery; they load only when a role file or another
@@ -103,7 +104,8 @@ pi install npm:@tintinweb/pi-subagents
 pi install git:github.com/vehystrix/sprout-to-harvest
 ```
 
-The orchestrator, plan decomposer, and the four owner-tier role files set
+The orchestrator, plan decomposer, steploop-lite, and the four owner-tier
+role files set
 `allowed_subagents`, so their sessions can spawn the roles they delegate
 to; every other role is a leaf. Model, thinking level, and turn limits are
 inherited from the session or chosen at spawn time, keeping the package

@@ -2,7 +2,7 @@
 
 ## Layout
 
-- `agents/*.agent.md` - 15 role definitions; each delegated-role agent carries its
+- `agents/*.agent.md` - 16 role definitions; each delegated-role agent carries its
   full protocol contract in its body; the orchestrator is a thin wrapper.
 - `skills/<name>/SKILL.md` - feature contract directories; every entry MUST
   contain a SKILL.md. Manifests reference `skills/` as a discovery directory,
@@ -14,7 +14,7 @@
   Pi manifest also declares `pi.subagents` so the pi-subagents extension registers each
   role file as an agent type.
 
-Eight user-facing entry points; the rest set `user-invocable: false`. See the
+Nine user-facing entry points; the rest set `user-invocable: false`. See the
 README Layout section for the list.
 
 ## Core Architecture
