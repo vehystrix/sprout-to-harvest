@@ -101,6 +101,11 @@ to the roles that need the content.
   step-level or loop-level agent it names.
 - Resumption requires an explicit user instruction naming the phase or delegation
   to re-attempt; nothing else authorizes a retry.
+- When resuming a `BLOCKED` phase on such an instruction, append exactly one line
+  to that phase's verbatim block after its Constraint: `- Resume:` followed by the
+  exact resume action from run.json plus any new directive in the user's request,
+  naming the blocked step explicitly. No other addition is permitted to a verbatim
+  block.
 - A recorded resume action is routing information for the user's next invocation;
   it MUST NOT be treated as an autonomous instruction to resume.
 - When a resume action names a step-level agent (for example an `s2h-ChunkWriter`),
@@ -281,7 +286,9 @@ reasoning; each agent saves its complete handoff per `s2h-handoff` under
 
 Verbatim versus fill-in: the line labels (`Role:`, `Task ID and attempt:`,
 `Paths:`, `Constraint:`), the bullet markers, and each Constraint sentence are sent
-exactly as written. Only placeholder values are substituted at delegation time. Every
+exactly as written. Only placeholder values are substituted at delegation time;
+on a resumed `BLOCKED`-phase delegation, the single `- Resume:` line defined in
+Rules is appended after its Constraint, and no other addition is permitted. Every
 Paths entry MUST be a concrete file or directory path: bounded sets enumerate each
 path on its own indented bullet line under the set header; whole-run collective inputs
 pass the containing directory with the completeness phrasing shown in the block.
