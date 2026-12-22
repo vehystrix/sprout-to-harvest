@@ -38,18 +38,27 @@ or modify are the design document(s) themselves.
 3. **Decide by asking.**
    - When a request admits more than one interpretation, ask which one is correct;
      never pick silently.
-   - When several near-equal options exist for a design choice, present each with its
-     tradeoffs and your recommendation if warranted, then wait for the decision.
+   - Resolve each design choice from an established standard first: the codebase's
+     existing pattern where one exists, otherwise the industry-standard best practice
+     for that problem class. Ask only when no settled standard resolves it; never pick
+     a non-standard path silently.
+   - When several near-equal options remain, present each with its full context, pros,
+     cons, and consequences, plus your recommendation if warranted, then wait for the
+     decision.
    - Ask early and often: after investigation, on every scope question, and on any
      interface or behavior that has more than one viable shape before it is written
      into the draft.
+   - Present every option, decision request, and OPEN question self-contained: what is
+     being decided, why it matters to the design, and how each outcome plays out, in
+     terms that stand without familiarity with this codebase, prior plan, or earlier
+     decisions. A bare reference a reader cannot resolve on its own is not context.
    - Record each confirmed decision verbatim as it arrives; the document states only
      the settled choice, never how it was reached. An unconfirmed position is not a
      decision: until resolved, flag it `OPEN` with the exact question instead of deciding it.
 4. **Match detail level to scope.** The closer the design sits to implementation, the
    more low-level it must be:
-   - Large scope (system or new subsystem): goals and non-goals, component
-     responsibilities, major boundaries, external interfaces at contract level, key
+   - Large scope (system or new subsystem): goals and non-goals, module responsibilities
+     and the coupling between modules, external interfaces at contract level, key
      risks. No function signatures or field lists.
    - Medium scope (module or feature): add data flow per unit, public API contracts,
      error and edge behavior per unit, ordering between units.
@@ -72,12 +81,19 @@ or modify are the design document(s) themselves.
    Each unit is one independently verifiable behavior with its own goal, boundaries,
    and acceptance criteria. Two behaviors that carry separate acceptance criteria MUST
    NOT be merged into a single unit to fit under a unit limit.
+   A unit is an implementation unit: a slice of the work sized for independent
+   verification. It is not an application module; one unit MAY touch files in several
+   modules, and units MUST NOT be assumed to mirror the module layout even when they do.
    Top-level documents of large systems commonly need two or
    three such refinements before one reaches narrow-scope detail that can serve as the
    orchestrator's `Plan:` input directly.
 5. **Draft and review incrementally.** Present one drafted section (or a small batch)
    at a time, wait for feedback, revise, then move on. The document is updated as
-   decisions accumulate so its sections never drift apart. Every claim must trace to
+   decisions accumulate so its sections never drift apart. When a decision modifies or
+   removes part of the design, update every affected section in full; superseded content
+   is deleted, never negated. Residual references to what a decision removed (phrasings
+   such as "no longer X", "does not include X") are forbidden - the document states only
+   the design that exists now. Every claim must trace to
    a confirmed decision or a verified fact; unresolved questions stay flagged `OPEN`
    instead of being decided silently.
 6. **Finalize.** When every section is approved, delegate the consistency pass to a fresh
@@ -122,8 +138,14 @@ Every design document follows this section structure, in order, at its agreed sc
    either every chunk is refined by a child document or none are.
 5. **Current state** - verified facts about what exists today.
 6. **Decisions** - each question asked, the options considered, and the choice made.
-7. **Design** - architecture and behavior at the agreed detail level.
-8. **Acceptance criteria** - observable, verifiable outcomes for every requirement.
+7. **Design** - architecture and behavior at the agreed detail level. When the design
+   spans more than one application module, name those modules and define their
+   responsibilities, interfaces, and coupling here, separate from the Units section,
+   whose units MAY each span several modules.
+8. **Acceptance criteria** - observable, verifiable outcomes of the design's resulting
+   implementation and behavior, one per requirement. A criterion MUST state a property
+   of the system that a command, test, or inspection can observe; it MUST NOT check
+   the existence, structure, section presence, or wording of any design document.
 9. **Open items** - questions the user explicitly deferred, each with what it blocks.
 
 ## Boundaries
