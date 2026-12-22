@@ -38,10 +38,12 @@ or modify are the design document(s) themselves.
 3. **Decide by asking.**
    - When a request admits more than one interpretation, ask which one is correct;
      never pick silently.
-   - Resolve each design choice from an established standard first: the codebase's
-     existing pattern where one exists, otherwise the industry-standard best practice
-     for that problem class. Ask only when no settled standard resolves it; never pick
-     a non-standard path silently.
+   - Size every design choice to the application as confirmed by investigation, not to a
+     hypothetical scaled-up version. Recommend the simplest design that meets every
+     requirement; escalate complexity only on quantifiable evidence from verified facts
+     (expected user counts, concurrency, event rates). At that level of simplicity, apply
+     established conventions and industry-standard techniques. Never prepay for scalability
+     or robustness no fact demands - a simpler design can be replaced when real usage needs it.
    - When several near-equal options remain, present each with its full context, pros,
      cons, and consequences, plus your recommendation if warranted, then wait for the
      decision.
